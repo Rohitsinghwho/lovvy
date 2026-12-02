@@ -20,8 +20,14 @@ write only to their own `<user_id>/…` folder, while anyone can read.
 3. The compressed blob is uploaded to `card-photos` at
    `<userId>/<uuid>.<ext>` via the authenticated browser client.
 4. The public URL is appended to `config.photos`.
-Thumbnails show in the editor; each can be removed. Up to `MAX_PHOTOS` (6).
-Uploading while signed out triggers the sign-in redirect.
+Thumbnails show in the editor; each can be removed. Uploading while signed out
+triggers the sign-in redirect.
+
+**Per-template limit:** each template declares `maxPhotos` (how many it lays out
+without overflow). The uploader shows an `N/max` count and hides the add button
+at the limit; switching to a template that allows fewer trims the extras, and
+templates also cap their render defensively. `MAX_PHOTOS` (6) is the global
+ceiling.
 
 ### Validation — client **and** server
 - **Client:** `lib/upload.ts` (`validateImageFile`, type/size limits) — tested.

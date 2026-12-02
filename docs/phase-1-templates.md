@@ -41,6 +41,11 @@ All client components; animate with `framer-motion` + `canvas-confetti`; share
 | Confetti Burst | `confetti-burst` | Auto-fires confetti; "Celebrate again" re-fires |
 | Gift Unwrap | `gift-unwrap` | Tap the box to unwrap the wish |
 | Cake & Candles | `cake-candles` | Tap to blow out the candle, then reveal |
+| Photo Collage | `photo-collage` | Scrapbook of tilted polaroids; photos are the centerpiece (added post-Phase 4) |
+
+Each `TemplateDef` also declares `maxPhotos` — how many photos it lays out
+without overflowing (3 for the first three, 4 for Photo Collage). The editor
+enforces this per template (see `docs/phase-4-media.md`).
 
 ### Preview routes
 - `/preview` — lists all templates.
