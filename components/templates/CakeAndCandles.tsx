@@ -8,7 +8,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { TemplateProps } from "@/lib/types";
-import { TemplateFrame, fireConfetti } from "./shared";
+import { TemplateFrame, fireConfetti, CardPhotos } from "./shared";
 
 export function CakeAndCandles({ config }: TemplateProps) {
   const [blownOut, setBlownOut] = useState(false);
@@ -81,6 +81,11 @@ export function CakeAndCandles({ config }: TemplateProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
+            {config.photos.length > 0 && (
+              <div className="mb-4">
+                <CardPhotos photos={config.photos} ringColor={theme.primary} />
+              </div>
+            )}
             <h1
               className="text-4xl font-extrabold tracking-tight sm:text-5xl"
               style={{ color: theme.primary }}

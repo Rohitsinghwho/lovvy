@@ -8,7 +8,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { TemplateProps } from "@/lib/types";
 import { withAlpha } from "@/lib/color";
-import { TemplateFrame, fireConfetti } from "./shared";
+import { TemplateFrame, fireConfetti, CardPhotos } from "./shared";
 
 export function GiftUnwrap({ config }: TemplateProps) {
   const [opened, setOpened] = useState(false);
@@ -67,6 +67,11 @@ export function GiftUnwrap({ config }: TemplateProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
+            {config.photos.length > 0 && (
+              <div className="mb-4">
+                <CardPhotos photos={config.photos} ringColor={theme.primary} />
+              </div>
+            )}
             <p
               className="text-sm font-medium uppercase tracking-[0.2em]"
               style={{ color: theme.secondary }}

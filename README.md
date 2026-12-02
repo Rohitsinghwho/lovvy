@@ -38,9 +38,12 @@ npm run dev                  # http://localhost:3000
 - **Phase 3 (auth + saving + public links)** — done: Supabase auth (email +
   Google), `cards`/`profiles` with RLS, save/publish, public `/c/[slug]`,
   dashboard. Requires a Supabase project + running `supabase/migrations/0001_init.sql`.
+- **Phase 4 (media uploads)** — done: photo uploads to Supabase Storage
+  (client compression, size/type limits), shown on cards. Requires running
+  `supabase/migrations/0003_storage.sql`.
 
-Remaining feature phases (media, sharing, AI, group cards, scheduling,
-monetization) follow one at a time — see [`docs/`](./docs).
+Remaining feature phases (sharing, AI, group cards, scheduling, monetization)
+follow one at a time — see [`docs/`](./docs).
 
 ## Supabase setup
 

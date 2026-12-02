@@ -8,7 +8,7 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import type { TemplateProps } from "@/lib/types";
-import { TemplateFrame, fireConfetti } from "./shared";
+import { TemplateFrame, fireConfetti, CardPhotos } from "./shared";
 
 export function ConfettiBurst({ config }: TemplateProps) {
   // Fire once when the card first appears.
@@ -22,6 +22,17 @@ export function ConfettiBurst({ config }: TemplateProps) {
 
   return (
     <TemplateFrame config={config}>
+      {config.photos.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.05 }}
+          className="mb-4"
+        >
+          <CardPhotos photos={config.photos} ringColor={theme.primary} />
+        </motion.div>
+      )}
+
       <motion.p
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}

@@ -21,10 +21,12 @@ export function CardEditor({
   initialConfig,
   cardId: initialCardId,
   isAuthed,
+  userId,
 }: {
   initialConfig?: CardConfig;
   cardId?: string;
   isAuthed: boolean;
+  userId?: string;
 }) {
   const router = useRouter();
   const templates = listTemplates();
@@ -52,6 +54,9 @@ export function CardEditor({
   }
   function applyPreset(theme: CardTheme) {
     setConfig((c) => ({ ...c, theme: { ...theme } }));
+  }
+  function setPhotos(photos: string[]) {
+    setConfig((c) => ({ ...c, photos }));
   }
   function selectTemplate(id: string) {
     setConfig((c) => ({ ...c, templateId: id }));
@@ -139,9 +144,12 @@ export function CardEditor({
           <EditorForm
             config={config}
             editableFields={template.editableFields}
+            userId={userId}
             onField={setField}
             onTheme={patchTheme}
             onPreset={applyPreset}
+            onPhotos={setPhotos}
+            onRequireAuth={requireAuth}
           />
 
           {/* Save / publish actions */}

@@ -6,6 +6,7 @@
 import type { CardConfig, CardTheme, EditableField, FontKey } from "@/lib/types";
 import { FONT_KEYS, LIMITS } from "@/lib/card-config";
 import { FONT_LABELS, THEME_PRESETS } from "@/lib/editor-defaults";
+import { PhotoUploader } from "./PhotoUploader";
 
 const inputClass =
   "mt-1 w-full rounded-lg border border-black/10 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-400 dark:border-white/15 dark:bg-zinc-900 dark:focus:border-zinc-500";
@@ -13,17 +14,24 @@ const inputClass =
 export function EditorForm({
   config,
   editableFields,
+  userId,
   onField,
   onTheme,
   onPreset,
+  onPhotos,
+  onRequireAuth,
 }: {
   config: CardConfig;
   editableFields: readonly EditableField[];
+  userId?: string;
   onField: (key: "recipientName" | "senderName" | "message", value: string) => void;
   onTheme: (patch: Partial<CardTheme>) => void;
   onPreset: (theme: CardTheme) => void;
+  onPhotos: (photos: string[]) => void;
+  onRequireAuth: () => void;
 }) {
   const showMessage = editableFields.includes("message");
+  const showPhotos = editableFields.includes("photos");
   const showTheme = editableFields.includes("theme");
 
   return (
@@ -67,6 +75,16 @@ export function EditorForm({
             {config.message.length}/{LIMITS.message}
           </span>
         </label>
+      )}
+
+      {/* Photos */}
+      {showPhotos && (
+        <PhotoUploader
+          value={config.photos}
+          userId={userId}
+          onChange={onPhotos}
+          onRequireAuth={onRequireAuth}
+        />
       )}
 
       {/* Theme */}

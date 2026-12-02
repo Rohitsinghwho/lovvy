@@ -65,3 +65,57 @@ export function fireConfetti(config: CardConfig): void {
   confetti({ ...common, particleCount: 40, angle: 60, spread: 55, origin: { x: 0 } });
   confetti({ ...common, particleCount: 40, angle: 120, spread: 55, origin: { x: 1 } });
 }
+
+/** Plain <img> for user photos (already compressed on upload); avoids the
+ *  next/image remote-host setup. */
+export function CardImage({
+  src,
+  alt = "",
+  className,
+}: {
+  src: string;
+  alt?: string;
+  className?: string;
+}) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt={alt} className={className} loading="lazy" />;
+}
+
+/**
+ * Renders a card's photos: the first as a circular hero, any extras as a small
+ * strip beneath. Renders nothing when there are no photos, so templates can
+ * include it unconditionally.
+ */
+export function CardPhotos({
+  photos,
+  ringColor,
+}: {
+  photos: string[];
+  ringColor?: string;
+}) {
+  if (photos.length === 0) return null;
+  const [first, ...rest] = photos;
+
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <div
+        className="h-24 w-24 overflow-hidden rounded-full border-4 shadow-md"
+        style={{ borderColor: ringColor ?? "rgba(255,255,255,0.7)" }}
+      >
+        <CardImage src={first} className="h-full w-full object-cover" />
+      </div>
+      {rest.length > 0 && (
+        <div className="flex gap-1.5">
+          {rest.slice(0, 4).map((url) => (
+            <div
+              key={url}
+              className="h-9 w-9 overflow-hidden rounded-full border-2 border-white/70"
+            >
+              <CardImage src={url} className="h-full w-full object-cover" />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

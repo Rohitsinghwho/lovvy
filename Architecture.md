@@ -122,6 +122,15 @@ ESLint + Prettier + Vitest; PLAN folder structure with placeholder routes;
 - 36 unit tests; build + render verified. Full flow needs the migration run and
   a sign-in (manual).
 
+**Phase 4 (media uploads) — done (needs Storage bucket live).**
+- `card-photos` public Storage bucket + RLS (`supabase/migrations/0003_storage.sql`):
+  users write only their own folder; size/type limits enforced by the bucket.
+- `components/editor/PhotoUploader.tsx`: validate (`lib/upload.ts`) → compress
+  (`browser-image-compression`) → upload → store public URLs in `config.photos`.
+- Templates render photos via `CardPhotos`/`CardImage` in `shared.tsx`; `photos`
+  added to editable fields.
+- 42 unit tests. Upload flow needs the Storage migration run (manual).
+
 External APIs still pending: Anthropic (AI messages, Phase 6), Razorpay
 (payments, Phase 10).
 

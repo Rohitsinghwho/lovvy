@@ -41,6 +41,7 @@ export default async function CreatePage({
       initialConfig={initialConfig}
       cardId={cardId}
       isAuthed={!!user}
+      userId={user?.id}
     />
   );
 }
