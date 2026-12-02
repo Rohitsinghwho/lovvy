@@ -35,6 +35,16 @@ npm run dev                  # http://localhost:3000
   at `/preview`.
 - **Phase 2 (editor with live preview)** — done: `/create` template picker +
   form + theme controls with a phone-framed live preview, mobile-first.
+- **Phase 3 (auth + saving + public links)** — done: Supabase auth (email +
+  Google), `cards`/`profiles` with RLS, save/publish, public `/c/[slug]`,
+  dashboard. Requires a Supabase project + running `supabase/migrations/0001_init.sql`.
 
-Remaining feature phases (auth, media, sharing, AI, group cards, scheduling,
+Remaining feature phases (media, sharing, AI, group cards, scheduling,
 monetization) follow one at a time — see [`docs/`](./docs).
+
+## Supabase setup
+
+Phase 3 needs a Supabase project. Put its keys in `.env.local` (see
+`.env.example`), run `supabase/migrations/0001_init.sql` in the SQL Editor, and
+set the auth URL config + providers. Details in
+[`docs/phase-3-auth-saving.md`](./docs/phase-3-auth-saving.md).

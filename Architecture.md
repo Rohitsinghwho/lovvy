@@ -106,9 +106,24 @@ ESLint + Prettier + Vitest; PLAN folder structure with placeholder routes;
   toggle. `lib/editor-defaults.ts` holds presets + the blank config.
 - `TemplateFrame` now fills its container, so templates render both full-screen
   and inside the editor's phone frame.
-- 36 unit tests. Editor verified in-browser on desktop + mobile.
 
-Nothing is wired to Supabase or any external API yet (starts Phase 3).
+**Phase 3 (auth + saving + public links) — done (needs Supabase project live).**
+- **Supabase** wired: clients in `lib/supabase/*`, session refresh via
+  `middleware.ts`, typed `Database` schema.
+- **Auth**: `/login` (email magic link + Google), `/auth/callback`,
+  `/auth/signout`; `lib/auth.ts#getCurrentUser`.
+- **Data**: `profiles` + `cards` tables with **Row Level Security**
+  (`supabase/migrations/0001_init.sql`) — owners manage their own; published
+  cards publicly readable.
+- **Actions** (`lib/card-actions.ts`): `saveCard`, `publishCard` (unique slug),
+  `deleteCard`. Editor gained save/publish + share panel.
+- **Public page** `/c/[slug]` server-renders published cards; `/dashboard`
+  lists the user's cards.
+- 36 unit tests; build + render verified. Full flow needs the migration run and
+  a sign-in (manual).
+
+External APIs still pending: Anthropic (AI messages, Phase 6), Razorpay
+(payments, Phase 10).
 
 ## 7. Directory map
 

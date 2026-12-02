@@ -1,31 +1,46 @@
 "use client";
 
-// The card editor (Phase 2). Holds the working CardConfig in client state and
-// wires the template picker, form, and live preview together. No backend yet —
-// nothing is saved; this is purely "customize and see it live".
+// The card editor (Phase 2 + 3). Holds the working CardConfig in client state,
+// wires the picker/form/preview together, and (Phase 3) saves drafts and
+// publishes to a public link via Server Actions.
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import type { CardConfig, CardTheme } from "@/lib/types";
 import { getTemplate, listTemplates } from "@/lib/templates";
 import { blankConfig } from "@/lib/editor-defaults";
+import { saveCard, publishCard } from "@/lib/card-actions";
 import { TemplatePicker } from "./TemplatePicker";
 import { EditorForm } from "./EditorForm";
 import { PhonePreview } from "./PhonePreview";
+import { PublishPanel } from "./PublishPanel";
 
 type MobileTab = "edit" | "preview";
 
-export function CardEditor() {
+export function CardEditor({
+  initialConfig,
+  cardId: initialCardId,
+  isAuthed,
+}: {
+  initialConfig?: CardConfig;
+  cardId?: string;
+  isAuthed: boolean;
+}) {
+  const router = useRouter();
   const templates = listTemplates();
-  // Start on the first template with an empty card.
-  const [config, setConfig] = useState<CardConfig>(() =>
-    blankConfig(templates[0].id),
+  const [config, setConfig] = useState<CardConfig>(
+    () => initialConfig ?? blankConfig(templates[0].id),
   );
-  // On small screens we show either the form or the preview, toggled here.
   const [tab, setTab] = useState<MobileTab>("edit");
+
+  // Phase 3 state: the saved card id, the published slug, and status messages.
+  const [cardId, setCardId] = useState<string | undefined>(initialCardId);
+  const [publishedSlug, setPublishedSlug] = useState<string | null>(null);
+  const [status, setStatus] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
 
   const template = getTemplate(config.templateId) ?? templates[0];
 
-  // Immutable updates so React re-renders the preview on every change.
   function setField(
     key: "recipientName" | "senderName" | "message",
     value: string,
@@ -40,6 +55,47 @@ export function CardEditor() {
   }
   function selectTemplate(id: string) {
     setConfig((c) => ({ ...c, templateId: id }));
+  }
+
+  // Send unauthenticated users to sign in (card state is not persisted yet).
+  function requireAuth(): boolean {
+    if (isAuthed) return true;
+    router.push("/login?next=/create");
+    return false;
+  }
+
+  function handleSaveDraft() {
+    if (!requireAuth()) return;
+    setStatus(null);
+    startTransition(async () => {
+      const res = await saveCard({ id: cardId, config });
+      if (res.ok) {
+        setCardId(res.id);
+        setStatus("Draft saved.");
+      } else {
+        setStatus(res.error);
+      }
+    });
+  }
+
+  function handlePublish() {
+    if (!requireAuth()) return;
+    setStatus(null);
+    startTransition(async () => {
+      // Save first so the latest edits are persisted, then publish.
+      const saved = await saveCard({ id: cardId, config });
+      if (!saved.ok) {
+        setStatus(saved.error);
+        return;
+      }
+      setCardId(saved.id);
+      const res = await publishCard(saved.id);
+      if (res.ok) {
+        setPublishedSlug(res.slug);
+      } else {
+        setStatus(res.error);
+      }
+    });
   }
 
   return (
@@ -87,6 +143,39 @@ export function CardEditor() {
             onTheme={patchTheme}
             onPreset={applyPreset}
           />
+
+          {/* Save / publish actions */}
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
+            <button
+              type="button"
+              onClick={handleSaveDraft}
+              disabled={pending}
+              className="rounded-lg border border-black/15 px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-black/[.03] disabled:opacity-60 dark:border-white/20 dark:hover:bg-white/[.05]"
+            >
+              {pending ? "Working…" : "Save draft"}
+            </button>
+            <button
+              type="button"
+              onClick={handlePublish}
+              disabled={pending}
+              className="rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:opacity-60 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+            >
+              {pending ? "Working…" : "Publish & get link"}
+            </button>
+          </div>
+
+          {status && (
+            <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400" role="status">
+              {status}
+            </p>
+          )}
+          {!isAuthed && (
+            <p className="mt-2 text-xs text-zinc-400">
+              You&apos;ll be asked to sign in to save or publish.
+            </p>
+          )}
+
+          {publishedSlug && <PublishPanel slug={publishedSlug} />}
         </section>
 
         {/* Live preview */}

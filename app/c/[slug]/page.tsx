@@ -1,10 +1,42 @@
 // Public, server-rendered card page — the "experience" a recipient opens.
-// Reachable at /c/<slug>. Placeholder for Phase 3.
+// Reachable at /c/<slug>. Reads the published card from Supabase; RLS allows
+// anyone to read a published card, so no session is required.
 
-// This route is inherently dynamic (it looks up a card by slug), so opt out of
-// Cache Components' instant/prerender path and render it as a blocking route.
-// Phase 3 will revisit with proper caching for published cards.
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { getTemplate } from "@/lib/templates";
+import { normalizeCardConfig } from "@/lib/card-config";
+
+// Per-request dynamic (reads from the database by slug).
 export const instant = false;
+
+async function loadPublishedCard(slug: string) {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("cards")
+    .select("template_id, config")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  return data;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const card = await loadPublishedCard(slug);
+  if (!card) return { title: "Card not found · Lovvy" };
+  const config = normalizeCardConfig(card.config);
+  const name = config.recipientName || "someone special";
+  return {
+    title: `A wish for ${name} · Lovvy`,
+    description: config.message || "Open your card on Lovvy.",
+  };
+}
 
 export default async function PublicCardPage({
   params,
@@ -12,13 +44,13 @@ export default async function PublicCardPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const card = await loadPublishedCard(slug);
+  if (!card) notFound();
 
-  return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-3 px-6 text-center">
-      <h1 className="text-2xl font-semibold tracking-tight">Card: {slug}</h1>
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
-        Published cards will render here (server-rendered) — Phase 3.
-      </p>
-    </main>
-  );
+  const template = getTemplate(card.template_id);
+  if (!template) notFound();
+
+  const Template = template.component;
+  const config = normalizeCardConfig(card.config);
+  return <Template config={config} />;
 }
