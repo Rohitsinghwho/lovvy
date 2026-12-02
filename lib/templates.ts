@@ -20,6 +20,8 @@ export type TemplateDef = {
   isPremium: boolean;
   /** One-line description shown in the template picker. */
   description: string;
+  /** How many photos this template lays out well (prevents overflow). */
+  maxPhotos: number;
 };
 
 // Order here is the order shown in the picker.
@@ -32,6 +34,7 @@ const TEMPLATES: readonly TemplateDef[] = [
     editableFields: ["message", "photos", "theme"],
     isPremium: false,
     description: "A joyful confetti explosion with the name front and center.",
+    maxPhotos: 3,
   },
   {
     id: "gift-unwrap",
@@ -41,6 +44,7 @@ const TEMPLATES: readonly TemplateDef[] = [
     editableFields: ["message", "photos", "theme"],
     isPremium: false,
     description: "Tap the gift box to unwrap the wish inside.",
+    maxPhotos: 3,
   },
   {
     id: "cake-candles",
@@ -50,6 +54,7 @@ const TEMPLATES: readonly TemplateDef[] = [
     editableFields: ["message", "photos", "theme"],
     isPremium: false,
     description: "Blow out the candles to reveal the birthday message.",
+    maxPhotos: 3,
   },
   {
     id: "photo-collage",
@@ -59,6 +64,7 @@ const TEMPLATES: readonly TemplateDef[] = [
     editableFields: ["message", "photos", "theme"],
     isPremium: false,
     description: "A scrapbook of tilted polaroids — your photos take center stage.",
+    maxPhotos: 4,
   },
 ] as const;
 

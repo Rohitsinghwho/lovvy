@@ -10,6 +10,7 @@ import {
   templateExists,
   getTemplateIds,
 } from "./templates";
+import { MAX_PHOTOS } from "./upload";
 
 const ALLOWED_CATEGORIES = ["birthday", "anniversary", "festival", "farewell"];
 const ALLOWED_FIELDS = ["message", "photos", "music", "theme"];
@@ -48,6 +49,9 @@ describe("template registry", () => {
         true,
       );
       expect(typeof t.isPremium).toBe("boolean");
+      // Photo limit must be sane: at least 1, no more than the global ceiling.
+      expect(t.maxPhotos).toBeGreaterThanOrEqual(1);
+      expect(t.maxPhotos).toBeLessThanOrEqual(MAX_PHOTOS);
     }
   });
 

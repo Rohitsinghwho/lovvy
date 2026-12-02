@@ -17,7 +17,8 @@ const TILTS = [-6, 4, -3, 7, -2];
 
 export function PhotoCollage({ config }: TemplateProps) {
   const { theme } = config;
-  const photos = config.photos.slice(0, 5);
+  // Defensive cap so an older card with extra photos never overflows.
+  const photos = config.photos.slice(0, 4);
 
   // A gentle burst on open.
   useEffect(() => {

@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import type { CardConfig, CardTheme } from "@/lib/types";
 import { getTemplate, listTemplates } from "@/lib/templates";
 import { blankConfig } from "@/lib/editor-defaults";
+import { MAX_PHOTOS } from "@/lib/upload";
 import { saveCard, publishCard } from "@/lib/card-actions";
 import { TemplatePicker } from "./TemplatePicker";
 import { EditorForm } from "./EditorForm";
@@ -59,7 +60,13 @@ export function CardEditor({
     setConfig((c) => ({ ...c, photos }));
   }
   function selectTemplate(id: string) {
-    setConfig((c) => ({ ...c, templateId: id }));
+    // Trim photos to what the chosen template lays out well, to avoid overflow.
+    const limit = getTemplate(id)?.maxPhotos ?? MAX_PHOTOS;
+    setConfig((c) => ({
+      ...c,
+      templateId: id,
+      photos: c.photos.slice(0, limit),
+    }));
   }
 
   // Send unauthenticated users to sign in (card state is not persisted yet).
@@ -145,6 +152,7 @@ export function CardEditor({
             config={config}
             editableFields={template.editableFields}
             userId={userId}
+            maxPhotos={template.maxPhotos}
             onField={setField}
             onTheme={patchTheme}
             onPreset={applyPreset}

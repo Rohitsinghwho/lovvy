@@ -15,6 +15,7 @@ export function EditorForm({
   config,
   editableFields,
   userId,
+  maxPhotos,
   onField,
   onTheme,
   onPreset,
@@ -24,6 +25,7 @@ export function EditorForm({
   config: CardConfig;
   editableFields: readonly EditableField[];
   userId?: string;
+  maxPhotos: number;
   onField: (key: "recipientName" | "senderName" | "message", value: string) => void;
   onTheme: (patch: Partial<CardTheme>) => void;
   onPreset: (theme: CardTheme) => void;
@@ -82,6 +84,7 @@ export function EditorForm({
         <PhotoUploader
           value={config.photos}
           userId={userId}
+          max={maxPhotos}
           onChange={onPhotos}
           onRequireAuth={onRequireAuth}
         />

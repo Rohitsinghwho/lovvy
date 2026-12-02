@@ -16,11 +16,14 @@ import {
 export function PhotoUploader({
   value,
   userId,
+  max = MAX_PHOTOS,
   onChange,
   onRequireAuth,
 }: {
   value: string[];
   userId?: string;
+  /** Per-template photo limit (falls back to the global ceiling). */
+  max?: number;
   onChange: (photos: string[]) => void;
   onRequireAuth: () => void;
 }) {
@@ -38,9 +41,9 @@ export function PhotoUploader({
       return;
     }
 
-    const remaining = MAX_PHOTOS - value.length;
+    const remaining = max - value.length;
     if (remaining <= 0) {
-      setError(`You can add up to ${MAX_PHOTOS} photos.`);
+      setError(`This template fits up to ${max} photo${max === 1 ? "" : "s"}.`);
       return;
     }
 
@@ -94,7 +97,12 @@ export function PhotoUploader({
 
   return (
     <div>
-      <p className="text-sm font-medium">Photos</p>
+      <p className="text-sm font-medium">
+        Photos
+        <span className="ml-1 text-xs font-normal text-zinc-400">
+          {value.length}/{max}
+        </span>
+      </p>
       <div className="mt-2 flex flex-wrap gap-2">
         {value.map((url, i) => (
           <div
@@ -115,7 +123,7 @@ export function PhotoUploader({
           </div>
         ))}
 
-        {value.length < MAX_PHOTOS && (
+        {value.length < max && (
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
