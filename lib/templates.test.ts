@@ -15,10 +15,15 @@ const ALLOWED_CATEGORIES = ["birthday", "anniversary", "festival", "farewell"];
 const ALLOWED_FIELDS = ["message", "photos", "music", "theme"];
 
 describe("template registry", () => {
-  it("exposes the three Phase 1 templates", () => {
+  it("exposes the registered templates", () => {
     const ids = getTemplateIds();
-    expect(ids).toEqual(["confetti-burst", "gift-unwrap", "cake-candles"]);
-    expect(listTemplates()).toHaveLength(3);
+    expect(ids).toEqual([
+      "confetti-burst",
+      "gift-unwrap",
+      "cake-candles",
+      "photo-collage",
+    ]);
+    expect(listTemplates()).toHaveLength(4);
   });
 
   it("getTemplate returns the right template, or undefined", () => {

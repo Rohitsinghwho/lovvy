@@ -9,6 +9,7 @@ import type { EditableField, TemplateCategory, TemplateProps } from "./types";
 import { ConfettiBurst } from "@/components/templates/ConfettiBurst";
 import { GiftUnwrap } from "@/components/templates/GiftUnwrap";
 import { CakeAndCandles } from "@/components/templates/CakeAndCandles";
+import { PhotoCollage } from "@/components/templates/PhotoCollage";
 
 export type TemplateDef = {
   id: string;
@@ -49,6 +50,15 @@ const TEMPLATES: readonly TemplateDef[] = [
     editableFields: ["message", "photos", "theme"],
     isPremium: false,
     description: "Blow out the candles to reveal the birthday message.",
+  },
+  {
+    id: "photo-collage",
+    name: "Photo Collage",
+    category: "birthday",
+    component: PhotoCollage,
+    editableFields: ["message", "photos", "theme"],
+    isPremium: false,
+    description: "A scrapbook of tilted polaroids — your photos take center stage.",
   },
 ] as const;
 
