@@ -98,8 +98,15 @@ ESLint + Prettier + Vitest; PLAN folder structure with placeholder routes;
 - Template registry (`lib/templates.ts`) with helpers.
 - 3 animated templates: Confetti Burst, Gift Unwrap, Cake & Candles.
 - Dev preview routes (`/preview`, `/preview/[templateId]`).
-- 31 unit tests (slug, color, card-config, registry). Verified rendering on
-  desktop + mobile.
+
+**Phase 2 (editor with live preview) — done.**
+- `/create` editor (`components/editor/*`): template picker, form (names,
+  message, theme presets/colors/font), phone-framed live preview.
+- Client state only (a single `CardConfig`); mobile-first with an Edit/Preview
+  toggle. `lib/editor-defaults.ts` holds presets + the blank config.
+- `TemplateFrame` now fills its container, so templates render both full-screen
+  and inside the editor's phone frame.
+- 36 unit tests. Editor verified in-browser on desktop + mobile.
 
 Nothing is wired to Supabase or any external API yet (starts Phase 3).
 

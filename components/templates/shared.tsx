@@ -39,8 +39,11 @@ export function TemplateFrame({
   )}, transparent 55%)`;
 
   return (
+    // Fills its container: min-h-full + flex-1. Hosts that want a full-screen
+    // card (the preview route, the public page) give it a full-height parent;
+    // the editor renders it inside a fixed-size phone frame.
     <div
-      className="relative flex min-h-dvh w-full select-none flex-col items-center justify-center overflow-hidden px-6 py-12 text-center"
+      className="relative flex min-h-full w-full flex-1 select-none flex-col items-center justify-center overflow-hidden px-6 py-12 text-center"
       style={{ fontFamily: FONT_FAMILIES[theme.font], background }}
     >
       {children}

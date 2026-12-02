@@ -14,6 +14,7 @@ the behavior can be understood later without re-reading all the code.
 |---|---|
 | [phase-0-setup.md](./phase-0-setup.md) | Project scaffold, tooling, folder structure, test harness |
 | [phase-1-templates.md](./phase-1-templates.md) | Template engine (CardConfig, validation, registry) + first 3 templates |
+| [phase-2-editor.md](./phase-2-editor.md) | `/create` editor: template picker, form, theme controls, live preview |
 
 ## Conventions
 

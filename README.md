@@ -33,6 +33,8 @@ npm run dev                  # http://localhost:3000
 - **Phase 1 (template engine + 3 templates)** — done: `CardConfig` + validation,
   template registry, Confetti Burst / Gift Unwrap / Cake & Candles, dev preview
   at `/preview`.
+- **Phase 2 (editor with live preview)** — done: `/create` template picker +
+  form + theme controls with a phone-framed live preview, mobile-first.
 
-Remaining feature phases (editor, auth, media, sharing, AI, group cards,
-scheduling, monetization) follow one at a time — see [`docs/`](./docs).
+Remaining feature phases (auth, media, sharing, AI, group cards, scheduling,
+monetization) follow one at a time — see [`docs/`](./docs).
