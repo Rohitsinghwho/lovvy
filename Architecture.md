@@ -56,9 +56,26 @@ server. Persistent state, auth, and file storage are provided by **Supabase**.
 
 Each card template is a React component that takes a **`CardConfig` JSON** and
 renders the animated card. Adding a template must never require changing the
-editor. A central registry (`lib/templates.ts`, added in Phase 1) maps template
-ids to their component and metadata. This keeps templates isolated and the
-editor generic. (Defined in detail in PLAN.md §5; implemented from Phase 1.)
+editor. (Defined in PLAN.md §5; **implemented in Phase 1.**)
+
+- **`lib/types.ts`** — `CardConfig`, `CardTheme`, `FontKey`, `TemplateProps`.
+- **`lib/card-config.ts`** — `normalizeCardConfig(unknown)` turns untrusted
+  input into a safe config (defaults, length caps, hex-color + font allowlist,
+  http(s)-only photos). Never trusts raw config; never throws.
+- **`lib/templates.ts`** — the registry. One entry per template
+  (`id`, `name`, `category`, `component`, `editableFields`, `isPremium`,
+  `description`) plus helpers: `listTemplates`, `getTemplate`, `templateExists`,
+  `getTemplateIds`. **Every consumer goes through these helpers**, so adding a
+  template is one component file + one registry entry.
+- **`components/templates/*`** — the template components (client components).
+  They import only `CardConfig` + shared helpers (`shared.tsx` for the themed
+  frame and confetti; `lib/color.ts` for `withAlpha`). Animation via
+  `framer-motion` + `canvas-confetti`.
+- **`app/preview/[templateId]`** — dev route that renders any template with a
+  sample config; `app/preview` lists them.
+
+Templates isolate all per-template logic; the editor and public page stay
+generic and only ever hand a template a `CardConfig`.
 
 ## 5. Security posture
 
@@ -72,14 +89,19 @@ editor generic. (Defined in detail in PLAN.md §5; implemented from Phase 1.)
 
 ## 6. Current state
 
-**Phase 0 (setup) — in progress.**
-- Next.js + TypeScript (strict) + Tailwind v4 + ESLint scaffolded.
-- Prettier configured.
-- Folder structure from PLAN.md §4 created with placeholder routes.
-- Vitest wired up; first unit tests cover `lib/slug.ts`.
-- `.env.example` committed; real secrets live in `.env.local` (gitignored).
+**Phase 0 (setup) — done.** Next.js 16 + TypeScript (strict) + Tailwind v4 +
+ESLint + Prettier + Vitest; PLAN folder structure with placeholder routes;
+`.env.example` committed (secrets in `.env.local`, gitignored).
 
-Nothing is wired to Supabase or any external API yet.
+**Phase 1 (template engine + first templates) — done.**
+- `CardConfig` types + `normalizeCardConfig` validation.
+- Template registry (`lib/templates.ts`) with helpers.
+- 3 animated templates: Confetti Burst, Gift Unwrap, Cake & Candles.
+- Dev preview routes (`/preview`, `/preview/[templateId]`).
+- 31 unit tests (slug, color, card-config, registry). Verified rendering on
+  desktop + mobile.
+
+Nothing is wired to Supabase or any external API yet (starts Phase 3).
 
 ## 7. Directory map
 
@@ -91,13 +113,19 @@ app/
   g/[inviteCode]/   group contribution (Phase 7)
   dashboard/        my cards (Phase 3)
   api/              route handlers (ai, upload, webhooks)
+  preview/          dev-only template previews
 components/
-  templates/        one component per card template
+  templates/        one component per card template (+ shared.tsx)
   editor/
   ui/
 lib/
   slug.ts           slug + token helpers (tested)
-  (supabase.ts, ai.ts, templates.ts — later phases)
+  types.ts          CardConfig and friends
+  card-config.ts    config validation/normalization (tested)
+  templates.ts      template registry + helpers (tested)
+  color.ts          withAlpha hex->rgba helper (tested)
+  sample-config.ts  sample configs for previews/tests
+  (supabase.ts, ai.ts — later phases)
 docs/               per-feature documentation
 Architecture.md     this file
 ```

@@ -29,7 +29,10 @@ npm run dev                  # http://localhost:3000
 
 ## Status
 
-**Phase 0 (setup) complete-in-progress.** The project is scaffolded with the
-target folder structure, tooling, and a landing placeholder. Feature phases
-(template engine, editor, auth, media, sharing, AI, group cards, scheduling,
-monetization) follow one at a time — see `docs/`.
+- **Phase 0 (setup)** — done: scaffold, tooling, folder structure, landing.
+- **Phase 1 (template engine + 3 templates)** — done: `CardConfig` + validation,
+  template registry, Confetti Burst / Gift Unwrap / Cake & Candles, dev preview
+  at `/preview`.
+
+Remaining feature phases (editor, auth, media, sharing, AI, group cards,
+scheduling, monetization) follow one at a time — see [`docs/`](./docs).

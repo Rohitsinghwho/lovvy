@@ -1,1 +1,7 @@
 We have a PLAN.md file in the root directory in the Gifts folder always read it before building anything new, do not delete it ever . Mention the PLAN.md file name in gitignore so that it is not pushed to github. Document everything means document the features and there working and technical details in there respected docs. Create a Architecture.md file which will have the arcitecture of the entire app, it should be updated everytime we add something worth changing in the architecture of the application. Then we should have a seperate documentation folder inside which we should have all the documentation. Whenever you create a new feature add that feature to its respected doc.md file .The code should be written as understandble and which ever part is hard to understand write comments above it so that later we can understand it.The app should be secure so write tests for each features automatically whenever we write a new feature and test it strongly againsts real world scenarios. 
+Always read first what is already built and from where to start.
+Always push to github using rohitsinghwho's name only not with claude name
+always show the github commit message first before commiting and ask for confirmation.
+Always go phase by phase no need to build everything at once.
+Which ever package you install ask for confirmation first then install 
+Secruity should be our topmost priority.
